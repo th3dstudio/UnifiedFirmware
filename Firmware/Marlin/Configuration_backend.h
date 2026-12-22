@@ -7,7 +7,7 @@
 //===========================================================================
 
 #ifndef UNIFIED_VERSION
-  #define UNIFIED_VERSION "TH3D UFW 2.98d"
+  #define UNIFIED_VERSION "TH3D UFW 2.98e"
 #endif
 
 /**

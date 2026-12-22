@@ -6,7 +6,7 @@ This firmware focuses on printers with their stock control boards and select aft
 
 ## Where to download and how to use it
 
-Always download the latest firmware releases from our Unified 2 Firmware website here: [UF2.TH3DStudio.com](http://uf2.th3dstudio.com)
+Always download the latest firmware releases from our Unified 2 Firmware website here: [Unified 2 Firmware on TH3DStudio.com](https://th3dstudio.com/product/unified-2-firmware-all-access/)
 
 This GitHub repository is for tracking code changes. We have a local script that updates the download packages on the Unified 2 Firmware website linked above.
 
@@ -17,7 +17,7 @@ This GitHub repository is for tracking code changes. We have a local script that
 For best results getting help with configuration and troubleshooting, please use the following resources:
 
 - [TH3D Discord](http://Discord.TH3DStudio.com)
-- [TH3D Help Center](https://support.th3dstudio.com)
+- [TH3D Support Portal](https://th3dstudio.com/support/)
 - [TH3D Customer Facebook Group](http://fbgroup.th3dstudio.com/)
 
 ## Versioning
@@ -26,13 +26,13 @@ Any version number changes indicate a new printer addition and/or core feature c
 
 ## Bug Reporting
 
-If you find bugs, report them to the TH3D Studio team here:  [Contact Us](https://helpdesk.th3dstudio.com/tickets/create/step1?department=12).
+If you find bugs, report them to the TH3D Studio team here:  [Contact Us](https://th3dstudio.com/contact-us/?topic=support).
 
 Issue queue is disabled because some people do not understand what a proper issue is. We have our own internal issue tracking system we use for our repo.
 
 ## Something missing? ##
 
-Check the txt file called `Install Guides and STL Files.txt`.
+Check the txt file called `Unified 2 STL Files.txt`.
 
 ## Branches ##
 

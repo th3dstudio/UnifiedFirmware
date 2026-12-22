@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="TH3D Unified 2 Firmware — Built on Marlin 2.1.2.4 by TH3D Studio LLC">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181a1f"/>
+      <stop offset="55%" stop-color="#131720"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="topbar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#008b9c"/>
+      <stop offset="48%" stop-color="#82cbe1"/>
+      <stop offset="100%" stop-color="#db6c04"/>
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="84%" cy="22%" r="42%">
+      <stop offset="0%" stop-color="#008b9c" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#008b9c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange" cx="92%" cy="88%" r="36%">
+      <stop offset="0%" stop-color="#db6c04" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#db6c04" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1198" height="298" rx="16"/>
+    </clipPath>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#82cbe1" stroke-width="0.6" stroke-opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base dark card -->
+    <rect x="1" y="1" width="1198" height="298" rx="16" fill="url(#bg)"/>
+    <rect x="700" y="0" width="500" height="300" fill="url(#grid)"/>
+    <rect x="0" y="0" width="1200" height="300" fill="url(#glowTeal)"/>
+    <rect x="0" y="0" width="1200" height="300" fill="url(#glowOrange)"/>
+
+    <!-- Subtle top brand bar -->
+    <rect x="0" y="0" width="1200" height="5" fill="url(#topbar)"/>
+
+    <!-- Technical PCB traces & nodes (right side, clear of text) -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 790 66 H 870 L 902 98 H 965" stroke="#008b9c" stroke-width="1.5" stroke-opacity="0.32"/>
+      <path d="M 832 118 H 885 L 910 143 H 948" stroke="#82cbe1" stroke-width="1.2" stroke-opacity="0.20"/>
+      <path d="M 815 210 H 895 L 925 180 H 970" stroke="#008b9c" stroke-width="1.4" stroke-opacity="0.26"/>
+      <path d="M 848 250 H 952 L 986 216 H 1090" stroke="#db6c04" stroke-width="1.5" stroke-opacity="0.32"/>
+      <path d="M 1055 56 L 1092 93 H 1168" stroke="#008b9c" stroke-width="1.3" stroke-opacity="0.26"/>
+      <path d="M 1105 245 H 1172" stroke="#db6c04" stroke-width="1.3" stroke-opacity="0.28"/>
+      <path d="M 902 28 H 1015 L 1042 55" stroke="#82cbe1" stroke-width="1.1" stroke-opacity="0.18"/>
+    </g>
+    <g>
+      <circle cx="790" cy="66" r="3.5" fill="#0f172a" stroke="#008b9c" stroke-width="1.5" stroke-opacity="0.55"/>
+      <circle cx="965" cy="98" r="3" fill="#008b9c" fill-opacity="0.45"/>
+      <circle cx="832" cy="118" r="2.8" fill="#82cbe1" fill-opacity="0.35"/>
+      <circle cx="815" cy="210" r="3.2" fill="#0f172a" stroke="#008b9c" stroke-width="1.5" stroke-opacity="0.45"/>
+      <circle cx="848" cy="250" r="3.5" fill="#0f172a" stroke="#db6c04" stroke-width="1.5" stroke-opacity="0.55"/>
+      <circle cx="1090" cy="216" r="3.5" fill="#db6c04" fill-opacity="0.50"/>
+      <circle cx="1168" cy="93" r="3" fill="#008b9c" fill-opacity="0.50"/>
+      <circle cx="902" cy="28" r="2.5" fill="#82cbe1" fill-opacity="0.30"/>
+      <circle cx="1172" cy="245" r="2.8" fill="#db6c04" fill-opacity="0.45"/>
+    </g>
+
+    <!-- Soft framing rings behind right cube watermark -->
+    <circle cx="1020" cy="158" r="118" fill="none" stroke="#82cbe1" stroke-width="1" stroke-opacity="0.08" stroke-dasharray="6 6"/>
+    <circle cx="1020" cy="158" r="148" fill="none" stroke="#008b9c" stroke-width="1" stroke-opacity="0.07"/>
+
+    <!-- Official TH3D Isometric Cube Watermark -->
+    <g transform="translate(887.50, 25.50) scale(2.6500)">
+      <path d="M92.876,78.214L75.3,68.038V45.946c0-0.707-0.215-1.306-0.489-1.85c-0.056-0.163-0.162-0.272-0.271-0.435c-0.274-0.381-0.654-0.763-1.034-1.034c-0.112-0.054-0.165-0.163-0.218-0.217L54.079,31.309V17.325c0-2.23-1.796-4.081-4.081-4.081c-2.232,0-4.081,1.851-4.081,4.081v14.039L26.764,42.41c-0.109,0.054-0.109,0.163-0.218,0.217c-0.433,0.272-0.763,0.598-1.034,1.034c-0.109,0.163-0.218,0.272-0.271,0.435c-0.274,0.544-0.489,1.143-0.489,1.85v22.092L7.174,78.159c-1.958,1.142-2.665,3.646-1.522,5.604c1.142,1.959,3.645,2.612,5.603,1.469l17.578-10.12l19.151,11.1c0.056,0,0.109,0,0.165,0.054c0.598,0.272,1.196,0.49,1.849,0.49c0.707,0,1.307-0.218,1.849-0.49c0.112-0.054,0.165-0.054,0.218-0.054l19.154-11.1l17.575,10.12c1.905,1.143,4.408,0.49,5.55-1.469C95.49,81.805,94.781,79.302,92.876,78.214z M45.917,75.601l-13.003-7.563V53.02l13.003,7.509V75.601z M49.998,53.455l-13.003-7.509l13.003-7.563l13.059,7.563L49.998,53.455z M67.138,68.038l-13.059,7.563V60.529l13.059-7.509V68.038z" fill="#82cbe1" fill-opacity="0.11" fill-rule="evenodd"/>
+      <path d="M92.876,78.214L75.3,68.038V45.946c0-0.707-0.215-1.306-0.489-1.85c-0.056-0.163-0.162-0.272-0.271-0.435c-0.274-0.381-0.654-0.763-1.034-1.034c-0.112-0.054-0.165-0.163-0.218-0.217L54.079,31.309V17.325c0-2.23-1.796-4.081-4.081-4.081c-2.232,0-4.081,1.851-4.081,4.081v14.039L26.764,42.41c-0.109,0.054-0.109,0.163-0.218,0.217c-0.433,0.272-0.763,0.598-1.034,1.034c-0.109,0.163-0.218,0.272-0.271,0.435c-0.274,0.544-0.489,1.143-0.489,1.85v22.092L7.174,78.159c-1.958,1.142-2.665,3.646-1.522,5.604c1.142,1.959,3.645,2.612,5.603,1.469l17.578-10.12l19.151,11.1c0.056,0,0.109,0,0.165,0.054c0.598,0.272,1.196,0.49,1.849,0.49c0.707,0,1.307-0.218,1.849-0.49c0.112-0.054,0.165-0.054,0.218-0.054l19.154-11.1l17.575,10.12c1.905,1.143,4.408,0.49,5.55-1.469C95.49,81.805,94.781,79.302,92.876,78.214z M45.917,75.601l-13.003-7.563V53.02l13.003,7.509V75.601z M49.998,53.455l-13.003-7.509l13.003-7.563l13.059,7.563L49.998,53.455z M67.138,68.038l-13.059,7.563V60.529l13.059-7.509V68.038z" fill="none" stroke="#82cbe1" stroke-width="0.65" stroke-opacity="0.22"/>
+    </g>
+
+    <!-- Subtle orange accent tick on bottom-right -->
+    <rect x="980" y="294" width="220" height="6" fill="#db6c04" fill-opacity="0.85"/>
+
+    <!-- Left Content Column -->
+    <!-- Official TH3D Logo Lockup (Cube + Wordmark) -->
+    <g transform="translate(53.14, 30.60) scale(0.5600)">
+      <path d="M92.876,78.214L75.3,68.038V45.946c0-0.707-0.215-1.306-0.489-1.85c-0.056-0.163-0.162-0.272-0.271-0.435c-0.274-0.381-0.654-0.763-1.034-1.034c-0.112-0.054-0.165-0.163-0.218-0.217L54.079,31.309V17.325c0-2.23-1.796-4.081-4.081-4.081c-2.232,0-4.081,1.851-4.081,4.081v14.039L26.764,42.41c-0.109,0.054-0.109,0.163-0.218,0.217c-0.433,0.272-0.763,0.598-1.034,1.034c-0.109,0.163-0.218,0.272-0.271,0.435c-0.274,0.544-0.489,1.143-0.489,1.85v22.092L7.174,78.159c-1.958,1.142-2.665,3.646-1.522,5.604c1.142,1.959,3.645,2.612,5.603,1.469l17.578-10.12l19.151,11.1c0.056,0,0.109,0,0.165,0.054c0.598,0.272,1.196,0.49,1.849,0.49c0.707,0,1.307-0.218,1.849-0.49c0.112-0.054,0.165-0.054,0.218-0.054l19.154-11.1l17.575,10.12c1.905,1.143,4.408,0.49,5.55-1.469C95.49,81.805,94.781,79.302,92.876,78.214z M45.917,75.601l-13.003-7.563V53.02l13.003,7.509V75.601z M49.998,53.455l-13.003-7.509l13.003-7.563l13.059,7.563L49.998,53.455z M67.138,68.038l-13.059,7.563V60.529l13.059-7.509V68.038z" fill="#82cbe1" fill-rule="evenodd"/>
+    </g>
+    <g transform="translate(119.39, 20.05) scale(1.5600)">
+      <path d="M17.94 14.58 l0 3.96 l-6.42 0 l0 17.46 l-4.71 0 l0 -17.46 l-6.42 0 l0 -3.96 l17.55 0 z M25.11 14.58 l0 8.22 l8.67 0 l0 -8.22 l4.71 0 l0 21.42 l-4.71 0 l0 -9.24 l-8.67 0 l0 9.24 l-4.71 0 l0 -21.42 l4.71 0 z M48.87 14.58 q2.97 0 5.01 1.68 t2.04 4.14 q0 1.56 -0.75 2.715 t-2.19 1.575 l0 0.06 q1.77 0.39 2.745 1.695 t0.975 3.075 q0 3.06 -2.22 4.98 t-5.58 1.92 q-3.6 0 -5.7 -2.025 t-2.1 -5.385 l0 -0.24 l4.05 0 q0.09 1.98 1.065 3.06 t2.625 1.08 q1.5 0 2.46 -0.915 t0.96 -2.385 q0 -1.83 -1.11 -2.475 t-3.09 -0.645 l-0.66 0 l0 -3 l0.78 0 q1.8 0 2.745 -0.675 t0.945 -1.935 q0 -1.35 -0.885 -2.07 t-2.085 -0.72 q-1.53 0 -2.385 0.99 t-0.855 2.76 l-4.05 0 q0.12 -3.33 2.085 -5.295 t5.175 -1.965 z M68.49 14.58 q4.56 0 7.17 2.82 t2.61 7.77 q0 5.13 -2.625 7.98 t-7.035 2.85 l-9.3 0 l0 -21.42 l9.18 0 z M68.19 32.04 q2.55 0 3.96 -1.68 t1.41 -4.77 q0 -3.54 -1.515 -5.295 t-4.665 -1.755 l-3.36 0 l0 13.5 l4.17 0 z" fill="#82cbe1" fill-rule="evenodd"/>
+    </g>
+
+    <!-- Divider + Studio Location Eyebrow -->
+    <line x1="262" y1="43" x2="262" y2="74" stroke="#334155" stroke-width="1.5"/>
+    <text x="280" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" letter-spacing="2.2" fill="#94a3b8">STUDIO LLC  &#183;  HOBART, INDIANA</text>
+
+    <!-- Hero Title & Subtitle -->
+    <text x="56" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="800" letter-spacing="-0.6" fill="#ffffff">UNIFIED 2 FIRMWARE</text>
+    <text x="56" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18.5" font-weight="500" fill="#cbd5e1">Streamlined, Reliability-Focused 3D Printer Firmware Built on Marlin 2.1.2.4</text>
+
+    <!-- Feature Pills -->
+    <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.8" text-anchor="middle">
+      <rect x="56" y="218" width="258" height="34" rx="8" fill="#0d2b33" stroke="#008b9c" stroke-width="1.3"/>
+      <text x="185" y="239.5" fill="#82cbe1">8-BIT &amp; 32-BIT CONTROL BOARDS</text>
+
+      <rect x="328" y="218" width="194" height="34" rx="8" fill="#2e1c0d" stroke="#db6c04" stroke-width="1.3"/>
+      <text x="425" y="239.5" fill="#fdba74">VSCODE + PLATFORMIO</text>
+
+      <rect x="536" y="218" width="214" height="34" rx="8" fill="#202631" stroke="#3b4656" stroke-width="1.3"/>
+      <text x="643" y="239.5" fill="#e2e8f0">OPEN-SOURCE GPLV3 CORE</text>
+    </g>
+  </g>
+
+  <!-- Crisp outer border visible on both GitHub Light & Dark modes -->
+  <rect x="1" y="1" width="1198" height="298" rx="16" fill="none" stroke="#2c3440" stroke-width="2"/>
+</svg>

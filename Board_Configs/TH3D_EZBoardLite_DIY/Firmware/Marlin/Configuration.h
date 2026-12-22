@@ -1,5 +1,5 @@
 /**
- * For directions on how to use this firmware visit http://uf2.th3dstudio.com and click on your printer/board link
+ * For directions on how to use this firmware visit https://th3dstudio.com/support/products/article/ezboard-v1-and-v2-standard-firmware-download/
  * NO IMPLIED SUPPORT OR WARRANTY IS PROVIDED WITH THIS FIRMWARE AND IS PROVIDED AS-IS
  * 
  * THIS FIRMWARE VERSION IS FOR DIY USE ONLY BY ADVANCED USERS AND IS NOT COVERED UNDER INCLUDED TECHNICAL SUPPORT
@@ -357,7 +357,7 @@
 /**
  * Input Shaping
  * 
- * See here on how to use Input Shaping: https://www.th3dstudio.com/marlin-input-shaping-calculator/
+ * See here on how to use Input Shaping: https://th3dstudio.com/marlin-input-shaping-calculator/
  * 
  * Below are the frequency and damping settings for each axis.
  * Damping must have f at the end of the number and the range is 0.00-1.00.
@@ -389,7 +389,7 @@
  * PID Bed Temperature Control
  * 
  * If you want PID Bed Temperature control enable the below line. You will need to tune it for your machine.
- * See the PID Bed setup guide here: https://tickets.th3dstudio.com/help-guides/article/p-i-d-bed-calibration-guide
+ * See the PID Bed setup guide here: https://th3dstudio.com/support/help-guides/article/p-i-d-bed-calibration-guide
  */
 //#define ENABLE_PIDBED
 
@@ -418,7 +418,7 @@
  * 
  * Mesh Bed Leveling Documentation: http://marlinfw.org/docs/gcode/G029-mbl.html 
  * 
- * NOTE: If you want to automate the leveling process our EZABL kits do this for you. Check them out here: http://EZABL.TH3DStudio.com
+ * NOTE: If you want to automate the leveling process our EZABL kits do this for you. Check them out here: https://th3dstudio.com/product-category/bed-leveling/auto-bed-leveling/
  */
 //#define MANUAL_MESH_LEVELING
 

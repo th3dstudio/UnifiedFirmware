@@ -1,5 +1,5 @@
 /**
- * For directions on how to use this firmware visit http://uf2.th3dstudio.com and click on your printer/board link
+ * For directions on how to use this firmware visit https://th3dstudio.com/support/products/article/ezboard-v1-and-v2-standard-firmware-download/
  * NO IMPLIED SUPPORT OR WARRANTY IS PROVIDED WITH THIS FIRMWARE AND IS PROVIDED AS-IS
  */
 #pragma once
@@ -50,11 +50,11 @@
 
 // Sovol Machines -----------------------------------------------------------
 //#define SOVOL_SV01
-//#define SOVOL_SV01_PRO     // See here for stock CRTouch sensor wiring: https://tickets.th3dstudio.com/products/article/ezboard-v2-%E2%80%93-sovol-sv01-pro-stock-abl-sensor-wiring
+//#define SOVOL_SV01_PRO     // See here for stock CRTouch sensor wiring: https://th3dstudio.com/support/products/article/ezboard-v2-%E2%80%93-sovol-sv01-pro-stock-abl-sensor-wiring
 //#define SOVOL_SV03
-//#define SOVOL_SV05         // See here for stock CRTouch sensor wiring: https://tickets.th3dstudio.com/products/article/sv05-ezboard-v2-crtouch-wiring
-//#define SOVOL_SV06         // See here for stock ABL sensor wiring: https://tickets.th3dstudio.com/products/article/ezboard-v2-sovol-sv06-stock-abl-sensor-wiring
-//#define SOVOL_SV06_PLUS    // See here for stock ABL sensor wiring: https://tickets.th3dstudio.com/products/article/ezboard-v2-sovol-sv06-stock-abl-sensor-wiring
+//#define SOVOL_SV05         // See here for stock CRTouch sensor wiring: https://th3dstudio.com/support/products/article/sv05-ezboard-v2-crtouch-wiring
+//#define SOVOL_SV06         // See here for stock ABL sensor wiring: https://th3dstudio.com/support/products/article/ezboard-v2-sovol-sv06-stock-abl-sensor-wiring
+//#define SOVOL_SV06_PLUS    // See here for stock ABL sensor wiring: https://th3dstudio.com/support/products/article/ezboard-v2-sovol-sv06-stock-abl-sensor-wiring
 
 // Filament Sensor Options --------------------------------------------------
 // If your machine came stock with a filament sensor it will be enabled automatically. If you replaced your stock sensor with our EZOut or you added an EZOut enabling the EZOUT_ENABLE will override the Creality sensor if your machine had one
@@ -389,7 +389,7 @@
 /**
  * Input Shaping
  * 
- * See here on how to use Input Shaping: https://www.th3dstudio.com/marlin-input-shaping-calculator/
+ * See here on how to use Input Shaping: https://th3dstudio.com/marlin-input-shaping-calculator/
  * 
  * Below are the frequency and damping settings for each axis. Damping must have f at the end of the number and the range is 0.00-1.00.
  */
@@ -429,7 +429,7 @@
  * PID Bed Temperature Control
  * 
  * If you want PID Bed Temperature control enable the below line. You will need to tune it for your machine.
- * See the PID Bed setup guide here: https://tickets.th3dstudio.com/help-guides/article/p-i-d-bed-calibration-guide
+ * See the PID Bed setup guide here: https://th3dstudio.com/support/help-guides/article/p-i-d-bed-calibration-guide
  */
 //#define ENABLE_PIDBED
 
@@ -455,7 +455,7 @@
  *
  * If you want to use manual mesh leveling you can enable the below option. This is for generating a MANUAL mesh WITHOUT a probe. To change the mesh inset value change the EZABL_PROBE_EDGE setting above.
  * 
- * Mesh Bed Leveling Documentation: http://marlinfw.org/docs/gcode/G029-mbl.html NOTE: If you want to automate the leveling process our EZABL kits do this for you. Check them out here: http://EZABL.TH3DStudio.com
+ * Mesh Bed Leveling Documentation: http://marlinfw.org/docs/gcode/G029-mbl.html NOTE: If you want to automate the leveling process our EZABL kits do this for you. Check them out here: https://th3dstudio.com/product-category/bed-leveling/auto-bed-leveling/
  */
 //#define MANUAL_MESH_LEVELING
 

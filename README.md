@@ -1,64 +1,97 @@
-# Unified 2 Firmware
+<div align="center">
 
-Unified Firmware 2 is the latest easy to use firmware for select 3D printers and boards from TH3D Studio. Both 8 bit and 32 bit based machines/boards are supported thanks to being built on **Marlin 2.1.2**.
+# TH3D Unified 2 Firmware
 
-This firmware focuses on printers with their stock control boards and select aftermarket boards. If you have a 3rd party or other board installed in your machine that is not supported by this firmware it is recommended to use ["Vanilla" Marlin](https://marlinfw.org) on your machine.
+**Streamlined, Reliability-Focused 3D Printer Firmware Built on Marlin 2.1.2.4**
+Engineered by [TH3D Studio LLC](https://th3dstudio.com/) &middot; Hobart, Indiana
 
-## Where to download and how to use it
+[![Get Firmware on TH3DStudio.com](https://img.shields.io/badge/Get_Unified_2_Firmware-TH3DStudio.com-db6c04?style=for-the-badge)](https://th3dstudio.com/product/unified-2-firmware-all-access/)
+[![Free EZBoard Firmware](https://img.shields.io/badge/EZBoard_V1_%26_V2-Free_Download-008b9c?style=for-the-badge)](https://th3dstudio.com/support/products/article/ezboard-v1-and-v2-standard-firmware-download/)
+[![TH3D Support Portal](https://img.shields.io/badge/Docs_%26_Guides-Support_Portal-006f7d?style=for-the-badge)](https://th3dstudio.com/support/)
+[![TH3D Maker Community](https://img.shields.io/badge/Discourse_Forum-Maker_Community-181a1f?style=for-the-badge)](https://community.th3dstudio.com/)
 
-Always download the latest firmware releases from our Unified 2 Firmware website here: [Unified 2 Firmware on TH3DStudio.com](https://th3dstudio.com/product/unified-2-firmware-all-access/)
+</div>
 
-This GitHub repository is for tracking code changes. We have a local script that updates the download packages on the Unified 2 Firmware website linked above.
+---
 
-**This is ONLY tested for use with VSCode with the PlatformIO extension. Arduino IDE is not tested or supported.**
+> [!IMPORTANT]
+> **How Unified 2 Distribution Works (GitHub vs. TH3DStudio.com)**
+>
+> This public GitHub repository tracks the **open-source Unified 2 base firmware (`Firmware/`)**, release changelogs, G-code utilities, LCD firmware, and the free **TH3D EZBoard** configs so all core code changes remain transparent and public.
+>
+> **Pre-configured, machine-tuned `Configuration.h` and `platformio.ini` packages** for supported third-party and stock printer boards are maintained privately and distributed exclusively on **[TH3DStudio.com](https://th3dstudio.com/product/unified-2-firmware-all-access/)**. Firmware packages for **TH3D EZBoard Lite V1 & EZBoard V2** boards remain **100% free** forever.
 
-## Technical Support & Bug Reporting
+Unified 2 Firmware is engineered for stability and ease of setup on select 8-bit and 32-bit 3D printer control boards. If you are running an unsupported 3rd-party control board, we recommend upstream ["Vanilla" Marlin](https://marlinfw.org/).
 
-For best results getting help with configuration and troubleshooting, please use the following resources:
+---
 
-- [TH3D Discord](http://Discord.TH3DStudio.com)
-- [TH3D Support Portal](https://th3dstudio.com/support/)
-- [TH3D Customer Facebook Group](http://fbgroup.th3dstudio.com/)
+## Where to Download Your Firmware
 
-## Versioning
+| Hardware / Package | Access | Where to Get It |
+| :--- | :--- | :--- |
+| **19+ Supported Printer & Aftermarket Boards**<br>*(Creality 8-Bit & 32-Bit V4.2.2 / V4.2.7 / Ender 3 S1 / Ender 5 S1 / Ender 7, BTT SKR E3 Mini V1–V3.0.1, Sovol, Kingroon, Anycubic, Voxelab, Zyltech, MKS Monster 8 V2)* | **All-Access Membership**<br>*(or complimentary 30-day pass with qualifying TH3D upgrades like EZABL™ NG & 12864 LCD Conversion Kits)* | [Unified 2 Firmware All-Access](https://th3dstudio.com/product/unified-2-firmware-all-access/) &middot; [My Account &rarr; Firmware &amp; STLs](https://th3dstudio.com/my-account/th3d-downloads/) |
+| **TH3D EZBoard Lite V1 & EZBoard V2** | **100% Free Forever** | [EZFirmware Web Compiler](https://ezfirmware.th3dstudio.com/) &middot; [Standard Download](https://th3dstudio.com/support/products/article/ezboard-v1-and-v2-standard-firmware-download/) &middot; [DIY Download](https://th3dstudio.com/support/products/article/ezboard-v1-and-v2-diy-firmware-download/) &middot; [My Account](https://th3dstudio.com/my-account/th3d-downloads/) |
+| **Unified 2 Printable STL Pack**<br>*(EZABL mounts, calibration gauges, bed leveling tests)* | **100% Free** | [Unified 2 STL Pack Download](https://th3dstudio.com/support/downloads/article/unified-2-stl-pack-%e2%80%93-ezabl-mounts-leveling-tests-more/) *(also see `Unified 2 STL Files.txt`)* |
+| **Discontinued / Legacy EOL Boards**<br>*(1284p Melzi & legacy RAMPS archives)* | **Free As-Is Archive** | [Discontinued Firmware Downloads](https://th3dstudio.com/support/downloads/article/discontinued-unified-2-firmware-downloads/) |
 
-Any version number changes indicate a new printer addition and/or core feature change. Version numbers with letters appended (ex: 2.24a) are ones with bugfixes or additions that only affect some configurations. Read the [release notes on a release](https://github.com/th3dstudio/UnifiedFirmware/releases) for full details on what has changed between releases.
+---
 
-## Bug Reporting
+## Compiling & Setup Guides
 
-If you find bugs, report them to the TH3D Studio team here:  [Contact Us](https://th3dstudio.com/contact-us/?topic=support).
+> [!WARNING]
+> **Visual Studio Code + PlatformIO Only**
+>
+> Unified 2 Firmware is tested and supported **exclusively with Visual Studio Code and the PlatformIO extension**. **Arduino IDE is not tested or supported.** Do not install Auto Build Marlin when compiling Unified 2.
 
-Issue queue is disabled because some people do not understand what a proper issue is. We have our own internal issue tracking system we use for our repo.
+Start with our official step-by-step documentation on the TH3D Support Portal:
 
-## Something missing? ##
+- [Unified 2 Firmware Ultimate Setup Guide](https://th3dstudio.com/support/help-guides/article/unified-2-firmware-ultimate-setup-guide/)
+- [VSCode & PlatformIO Setup Guide](https://th3dstudio.com/support/help-guides/article/vscode-%e2%80%93-setup-guide-for-unified-2-and-marlin-2-firmware/)
+- [32-Bit Board Compile & Flashing Guide](https://th3dstudio.com/support/help-guides/article/unified-2-firmware-32-bit-board-guide/)
+- [8-Bit Board Compile & Flashing Guide](https://th3dstudio.com/support/help-guides/article/unified-2-firmware-8-bit-board-guide/)
 
-Check the txt file called `Unified 2 STL Files.txt`.
+---
 
-## Branches ##
+## Community, Documentation & Technical Support
 
-- **Release** - This is for the officially released code
-- **2.0.x** - This is where we put our code that is currently in testing, it may or may not work
-- **melzi-archive** - A snapshot of the last version with support for Melzi Boards that are end of life
+- **[TH3D Maker Community (Discourse Forum)](https://community.th3dstudio.com/)** — Our self-hosted, searchable maker forum for peer-to-peer 3D printer troubleshooting, Unified 2 / Marlin / Klipper configs, slicer profiles, build logs, and real-time voice/video channels *(replaces our retired third-party chat and social media groups)*.
+- **[TH3D Support Portal](https://th3dstudio.com/support/)** — Official wiring diagrams, installation manuals, calibration guides, and troubleshooting documentation.
+- **[Bug Reports & US Technician Support](https://th3dstudio.com/contact-us/?topic=support)** — Report reproducible firmware bugs or request technical support directly through our team. *(GitHub Issues are disabled on this repository because all engineering reports are tracked internally.)*
+
+---
+
+## Versioning & Repository Branches
+
+- **Major/Minor Numbers** *(e.g. `2.98`)* indicate new printer additions and/or core feature updates.
+- **Letter Suffixes** *(e.g. `2.98d`)* indicate targeted bugfixes or configuration patches.
+- Review full patch histories on the [GitHub Releases](https://github.com/th3dstudio/UnifiedFirmware/releases) page *(source-only tags; assembled board ZIPs are hosted on TH3DStudio.com)*.
+
+| Branch | Purpose |
+| :--- | :--- |
+| **`release`** | Official stable released base firmware matching current downloads on TH3DStudio.com |
+| **`2.0.x`** | Active development & testing branch synced with releases and the EZFirmware Web Compiler |
+| **`melzi-archive`** | Final read-only snapshot supporting end-of-life 1284p Melzi boards |
+
+---
 
 ## Credits
 
-TH3D Unified 2 Firmware is built on top of Marlin 2 Firmware. Please donate to their dev team if you wish to make a donation. This project is done by TH3D Studio LLC to provide the 3D printing community with easy to use firmware and also enable ease of use with our products and other products on the market. Profits from our store allow our technical team to make projects like this available for free to the community.
+TH3D Unified 2 Firmware is built on top of [Marlin Firmware](https://github.com/MarlinFirmware/Marlin). If you find Marlin useful, please consider supporting the upstream developers via [Donate to Marlin](https://marlinfw.org/meta/donate/).
 
-The current Marlin dev team consists of:
+This project is maintained by **TH3D Studio LLC** to provide dependable, easy-to-configure firmware for the 3D printing community. Support from our store, print farm, and repair services helps fund ongoing engineering and open-source maintenance.
 
- - Scott Lahteine [[@thinkyhead](https://github.com/thinkyhead)] - USA &nbsp; [Donate](http://www.thinkyhead.com/donate-to-marlin) / Flattr: [![Flattr Scott](http://api.flattr.com/button/flattr-badge-large.png)](https://flattr.com/submit/auto?user_id=thinkyhead&url=https://github.com/MarlinFirmware/Marlin&title=Marlin&language=&tags=github&category=software)
- - Roxanne Neufeld [[@Roxy-3D](https://github.com/Roxy-3D)] - USA
- - Chris Pepper [[@p3p](https://github.com/p3p)] - UK
- - Bob Kuhn [[@Bob-the-Kuhn](https://github.com/Bob-the-Kuhn)] - USA
- - João Brazio [[@jbrazio](https://github.com/jbrazio)] - Portugal
- - Erik van der Zalm [[@ErikZalm](https://github.com/ErikZalm)] - Netherlands &nbsp; [![Flattr Erik](http://api.flattr.com/button/flattr-badge-large.png)](https://flattr.com/submit/auto?user_id=ErikZalm&url=https://github.com/MarlinFirmware/Marlin&title=Marlin&language=&tags=github&category=software)
+Upstream Marlin core maintainers and contributors credited with Marlin 2:
 
-## Firmware License
+- Scott Lahteine ([@thinkyhead](https://github.com/thinkyhead))
+- Roxanne Neufeld ([@Roxy-3D](https://github.com/Roxy-3D))
+- Chris Pepper ([@p3p](https://github.com/p3p))
+- Bob Kuhn ([@Bob-the-Kuhn](https://github.com/Bob-the-Kuhn))
+- João Brazio ([@jbrazio](https://github.com/jbrazio))
+- Erik van der Zalm ([@ErikZalm](https://github.com/ErikZalm))
 
-Marlin and Unified 2 Firmware is published under the [GPL license](/LICENSE) because we believe in open development. The GPL comes with both rights and obligations. Whether you use Marlin firmware as the driver for your open or closed-source product, you must keep Marlin open, and you must provide your compatible Marlin source code to end users upon request. The most straightforward way to comply with the Marlin license is to make a fork of Marlin on Github, perform your modifications, and direct users to your modified fork.
+---
 
-While we can't prevent the use of this code in products (3D printers, CNC, etc.) that are closed source or crippled by a patent, we would prefer that you choose another firmware or, better yet, make your own.
+## Licenses
 
-## STL File License
-
-Some STL files are licensed to only TH3D customers and not permitted for re-distrubution by other individuals or companies. License files are accompanied in the ZIP file/folder for STL files that have a separate license.
+- **Firmware License (GPLv3):** Marlin and TH3D Unified 2 Firmware are published under the [GNU General Public License v3.0](Firmware/LICENSE) because we believe in open-source firmware development. If you distribute modified firmware binaries built from this code, you must comply with GPLv3 obligations and provide the corresponding source code.
+- **STL File License:** TH3D-authored STL files are licensed strictly for personal customer use and may not be redistributed by other individuals or companies. Any STL file with separate licensing terms includes a license notice inside its archive.

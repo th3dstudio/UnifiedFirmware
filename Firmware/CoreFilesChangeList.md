@@ -16,7 +16,7 @@ All TH3D customizations are isolated into **4 TH3D-owned files** so future Marli
 ## Minimal Upstream Hooks (12 Small Files + Build/IDE Config)
 - `platformio.ini` — Slim template referencing `ini/00_common.ini`, upstream `ini/*.ini`, and `ini/th3d.ini`.
 - `Marlin/Configuration_adv.h` — **1 line** appended at bottom: `#include "Configuration_adv_th3d.h"`.
-- `Marlin/Version.h` — TH3D branding (`UNIFIED_VERSION`, `TH3DStudio.com`).
+- `Marlin/Version.h` — TH3D branding (`TH3D_MARLIN_BASE "2.1.3"`, concise `SHORT_BUILD_VERSION` for 12864/2004 LCDs, `DETAILED_BUILD_VERSION` with `" (Marlin " TH3D_MARLIN_BASE ")"` for `M115`, `TH3DStudio.com`).
 - `Marlin/src/core/boards.h` — **1 line** added: `BOARD_CREALITY_V427_CLONE` (`5072`).
 - `Marlin/src/core/language.h` — **1 line**: `MARLIN_WEBSITE_URL "TH3DStudio.com"`.
 - `Marlin/src/pins/pins.h` — `CREALITY_V427_CLONE` include, custom `env:` hints, friendly missing-printer error, and **1 hook**: `#include "../../pins_th3d.h"`.

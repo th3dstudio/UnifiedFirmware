@@ -26,7 +26,12 @@
 ////////////////////////////
 
 /**
- * Marlin release version identifier
+ * Upstream Marlin base version reported in DETAILED_BUILD_VERSION (M115).
+ */
+#define TH3D_MARLIN_BASE "2.1.3"
+
+/**
+ * Marlin release version identifier (kept short for 12864/2004 LCDs)
  */
 #define SHORT_BUILD_VERSION UNIFIED_VERSION
 
@@ -34,7 +39,7 @@
  * Verbose version identifier which should contain a reference to the location
  * from where the binary was downloaded or the source code was compiled.
  */
-#define DETAILED_BUILD_VERSION SHORT_BUILD_VERSION
+#define DETAILED_BUILD_VERSION SHORT_BUILD_VERSION " (Marlin " TH3D_MARLIN_BASE ")"
 
 /**
  * The STRING_DISTRIBUTION_DATE represents when the binary file was built,

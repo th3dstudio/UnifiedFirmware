@@ -1,13 +1,13 @@
 #pragma once
 
-#define CONFIGURATION_BACKEND_H_VERSION 02010204
+#define CONFIGURATION_BACKEND_H_VERSION 02010300
 
 //===========================================================================
 //======================= DO NOT MODIFY THIS FILE ===========================
 //===========================================================================
 
 #ifndef UNIFIED_VERSION
-  #define UNIFIED_VERSION "TH3D UFW 2.98e"
+  #define UNIFIED_VERSION "TH3D UFW 2.99-2.1.3-dev"
 #endif
 
 /**
@@ -183,16 +183,19 @@
   #define SEGMENT_LEVELED_MOVES
   #define LEVELED_SEGMENT_LENGTH 5.0
   
-  #undef Z_PROBE_OFFSET_RANGE_MIN
-  #define Z_PROBE_OFFSET_RANGE_MIN    -10
-  #undef Z_PROBE_OFFSET_RANGE_MAX
-  #define Z_PROBE_OFFSET_RANGE_MAX     1
+  #undef PROBE_OFFSET_ZMIN
+  #define PROBE_OFFSET_ZMIN    -10
+  #undef PROBE_OFFSET_ZMAX
+  #define PROBE_OFFSET_ZMAX     1
   
   #define Z_MIN_PROBE_REPEATABILITY_TEST
   #if NONE(BLTOUCH)
     #define Z_AFTER_HOMING             5
   #endif
   #define Z_PROBE_LOW_POINT           -10
+  #ifndef Z_PROBE_ERROR_TOLERANCE
+    #define Z_PROBE_ERROR_TOLERANCE    3
+  #endif
   
   #if NONE(BLTOUCH)
     #define FIX_MOUNTED_PROBE
@@ -232,22 +235,22 @@
   
   // ABL Probe Logic Settings
   #if ENABLED(BLTOUCH) // BLTouch uses false
-    #undef Z_MIN_PROBE_ENDSTOP_INVERTING
-    #define Z_MIN_PROBE_ENDSTOP_INVERTING false
-    #undef Z_MIN_ENDSTOP_INVERTING
-    #define Z_MIN_ENDSTOP_INVERTING false
+    #undef Z_MIN_PROBE_ENDSTOP_HIT_STATE
+    #define Z_MIN_PROBE_ENDSTOP_HIT_STATE HIGH
+    #undef Z_MIN_ENDSTOP_HIT_STATE
+    #define Z_MIN_ENDSTOP_HIT_STATE HIGH
   #elif (ENABLED(CR10S_PRO_STOCK_ABL) && ENABLED(CR10S_PRO)) || (ANY(ENDER3_S1, ENDER3_S1_PRO, ENDER3_S1_PLUS, ENDER5_S1) && DISABLED(INVERT_EZABL_LOGIC)) || (ANY(SOVOL_SV06, SOVOL_SV06_PLUS) && DISABLED(SV06_EZABL_INSTALLED)) || (NONE(ENDER3_S1, ENDER3_S1_PRO, ENDER3_S1_PLUS, ENDER5_S1) && ENABLED(INVERT_EZABL_LOGIC))
     //Ender 3 S1 & 5 S1 J713 header for Z Endstop is reverse logic via hardware for some reason. Need to invert the EZABL logic for it here.
-    #undef Z_MIN_PROBE_ENDSTOP_INVERTING
-    #define Z_MIN_PROBE_ENDSTOP_INVERTING false
-    #undef Z_MIN_ENDSTOP_INVERTING
-    #define Z_MIN_ENDSTOP_INVERTING false
+    #undef Z_MIN_PROBE_ENDSTOP_HIT_STATE
+    #define Z_MIN_PROBE_ENDSTOP_HIT_STATE HIGH
+    #undef Z_MIN_ENDSTOP_HIT_STATE
+    #define Z_MIN_ENDSTOP_HIT_STATE HIGH
   #else                // EZABL uses true
-    #undef Z_MIN_PROBE_ENDSTOP_INVERTING
-    #define Z_MIN_PROBE_ENDSTOP_INVERTING true
+    #undef Z_MIN_PROBE_ENDSTOP_HIT_STATE
+    #define Z_MIN_PROBE_ENDSTOP_HIT_STATE LOW
     #if DISABLED(CHIRON)
-      #undef Z_MIN_ENDSTOP_INVERTING
-      #define Z_MIN_ENDSTOP_INVERTING true
+      #undef Z_MIN_ENDSTOP_HIT_STATE
+      #define Z_MIN_ENDSTOP_HIT_STATE LOW
     #endif
   #endif
 
@@ -288,11 +291,13 @@
   #error "You must also uncomment the #define BLTOUCH line when using the BLTOUCH_ON_5PIN option."
 #endif
 
-#if BOTH(BTT_TOUCH_SCREEN, ABL_ENABLE)
+#if ALL(BTT_TOUCH_SCREEN, ABL_ENABLE)
   #define G26_MESH_VALIDATION
 #endif
 
 #define NO_CREALITY_422_DRIVER_WARNING
+#define NO_CREALITY_422_MCU_WARNING
+#define NO_MAPLE_WARNING
 #define NO_AUTO_ASSIGN_WARNING
 #define DIAG_JUMPERS_REMOVED
 
@@ -311,7 +316,7 @@
 #endif
 
 // Bypass Linear Advance Low Jerk Warning
-#define ALLOW_LOW_EJERK
+// ALLOW_LOW_EJERK removed in Marlin 2.1.3
 
 /**
  * Temp Settings
@@ -408,25 +413,25 @@
   #define PID_EDIT_MENU
 #endif
 
-#ifndef DEFAULT_Kp
-  #define DEFAULT_Kp 22.2 // Define Marlin default PID if no machine specific PID is defined.
-  #define DEFAULT_Ki 1.08
-  #define DEFAULT_Kd 114
+#ifndef DEFAULT_KP
+  #define DEFAULT_KP 22.2 // Define Marlin default PID if no machine specific PID is defined.
+  #define DEFAULT_KI 1.08
+  #define DEFAULT_KD 114
 #endif
 
 #if ENABLED(ENABLE_PIDBED) // PID Bed is not needed. Bang Bang loop is set to 500ms
   #define PIDTEMPBED
   #define MAX_BED_POWER 255
   #if ENABLED(PIDTEMPBED)
-    #ifndef DEFAULT_bedKp
-      #define  DEFAULT_bedKp 113.36
-      #define  DEFAULT_bedKi 21.62
-      #define  DEFAULT_bedKd 148.59
+    #ifndef DEFAULT_BED_KP
+      #define DEFAULT_BED_KP 113.36
+      #define DEFAULT_BED_KI 21.62
+      #define DEFAULT_BED_KD 148.59
     #endif
   #endif
 #endif
 
-#if EITHER(PIDTEMP, PIDTEMPBED)
+#if ANY(PIDTEMP, PIDTEMPBED)
   #define PID_FUNCTIONAL_RANGE 10
 #endif
 // End PID Settings
@@ -599,6 +604,11 @@
 
 #define NO_CONFIGURATION_EMBEDDING_WARNING  //Added in V2.90
 
+// Marlin 2.1.3 moved M92 steps/mm editing behind EDITABLE_STEPS_PER_UNIT
+#ifndef EDITABLE_STEPS_PER_UNIT
+  #define EDITABLE_STEPS_PER_UNIT
+#endif
+
 /**
  * LCD General Settings
  */
@@ -686,8 +696,162 @@
   #define XY_PROBE_FEEDRATE (50*60)
   #define MESH_EDIT_MENU
 
-  #undef Z_PROBE_OFFSET_RANGE_MIN
-  #define Z_PROBE_OFFSET_RANGE_MIN    -10
-  #undef Z_PROBE_OFFSET_RANGE_MAX
-  #define Z_PROBE_OFFSET_RANGE_MAX     1
+  #undef PROBE_OFFSET_ZMIN
+  #define PROBE_OFFSET_ZMIN    -10
+  #undef PROBE_OFFSET_ZMAX
+  #define PROBE_OFFSET_ZMAX     1
+#endif
+
+//===========================================================================
+// Speed, Acceleration & Jerk Defaults (folded in from Configuration_speed.h)
+//===========================================================================
+
+/**
+ * Feedrate Settings
+ */
+
+#if ENABLED(LIMIT_Z_SPEED_5)
+  #if ENABLED(SPACE_SAVER_2560) && DISABLED(E_SPEED_OVERRIDE_2560)
+    #define DEFAULT_MAX_FEEDRATE { 400, 400, 5, 200 }
+  #else
+    #define DEFAULT_MAX_FEEDRATE { 400, 400, 5, 30 }
+  #endif
+#elif ENABLED(LIMIT_Z_SPEED_10)
+  #if ENABLED(SPACE_SAVER_2560) && DISABLED(E_SPEED_OVERRIDE_2560)
+    #define DEFAULT_MAX_FEEDRATE { 400, 400, 10, 200 }
+  #else
+    #define DEFAULT_MAX_FEEDRATE { 400, 400, 10, 30 }
+  #endif
+#elif ENABLED(SPACE_SAVER_2560) && DISABLED(E_SPEED_OVERRIDE_2560)
+  #define DEFAULT_MAX_FEEDRATE { 400, 400, 15, 30 }
+#else
+  #define DEFAULT_MAX_FEEDRATE { 400, 400, 15, 200 }
+#endif
+
+/**
+ * Acceleration Settings
+ */
+
+#if MAX_X_ACCEL > 1
+  #ifndef MAX_Y_ACCEL
+    #define MAX_Y_ACCEL MAX_X_ACCEL
+  #endif
+  #define DEFAULT_MAX_ACCELERATION { MAX_X_ACCEL, MAX_Y_ACCEL, 500, 5000 }
+#elif MAX_Y_ACCEL > 1
+  #ifndef MAX_X_ACCEL
+    #define MAX_X_ACCEL MAX_Y_ACCEL
+  #endif
+  #define DEFAULT_MAX_ACCELERATION { MAX_X_ACCEL, MAX_Y_ACCEL, 500, 5000 }
+#else
+  #if X_BED_SIZE >= Y_BED_SIZE
+    #if X_BED_SIZE < 151
+      #define DEFAULT_MAX_ACCELERATION { 4500, 4500, 500, 5000 }
+    #elif X_BED_SIZE < 201
+      #define DEFAULT_MAX_ACCELERATION { 4000, 4000, 500, 5000 }
+    #elif X_BED_SIZE < 251
+      #define DEFAULT_MAX_ACCELERATION { 3500, 3500, 500, 5000 }
+    #elif X_BED_SIZE < 301
+      #define DEFAULT_MAX_ACCELERATION { 3000, 3000, 500, 5000 }
+    #elif X_BED_SIZE < 351
+      #define DEFAULT_MAX_ACCELERATION { 2500, 2500, 500, 5000 }
+    #elif X_BED_SIZE < 401
+      #define DEFAULT_MAX_ACCELERATION { 2000, 2000, 500, 5000 }
+    #elif X_BED_SIZE < 451
+      #define DEFAULT_MAX_ACCELERATION { 1500, 1500, 500, 5000 }
+    #else
+      #define DEFAULT_MAX_ACCELERATION { 1000, 1000, 500, 5000 }
+    #endif
+  #else
+    #if Y_BED_SIZE < 151
+      #define DEFAULT_MAX_ACCELERATION { 4500, 4500, 500, 5000 }
+    #elif Y_BED_SIZE < 201
+      #define DEFAULT_MAX_ACCELERATION { 4000, 4000, 500, 5000 }
+    #elif Y_BED_SIZE < 251
+      #define DEFAULT_MAX_ACCELERATION { 3500, 3500, 500, 5000 }
+    #elif Y_BED_SIZE < 301
+      #define DEFAULT_MAX_ACCELERATION { 3000, 3000, 500, 5000 }
+    #elif Y_BED_SIZE < 351
+      #define DEFAULT_MAX_ACCELERATION { 2500, 2500, 500, 5000 }
+    #elif Y_BED_SIZE < 401
+      #define DEFAULT_MAX_ACCELERATION { 2000, 2000, 500, 5000 }
+    #elif Y_BED_SIZE < 451
+      #define DEFAULT_MAX_ACCELERATION { 1500, 1500, 500, 5000 }
+    #else
+      #define DEFAULT_MAX_ACCELERATION { 1000, 1000, 500, 5000 }
+    #endif
+  #endif
+#endif
+
+#ifndef DEFAULT_ACCELERATION
+  #if X_BED_SIZE >= Y_BED_SIZE
+    #if X_BED_SIZE < 151
+      #define DEFAULT_ACCELERATION 2250
+    #elif X_BED_SIZE < 201
+      #define DEFAULT_ACCELERATION 2000
+    #elif X_BED_SIZE < 251
+      #define DEFAULT_ACCELERATION 1750
+    #elif X_BED_SIZE < 301
+      #define DEFAULT_ACCELERATION 1500
+    #elif X_BED_SIZE < 351
+      #define DEFAULT_ACCELERATION 1250
+    #elif X_BED_SIZE < 401
+      #define DEFAULT_ACCELERATION 750
+    #else
+      #define DEFAULT_ACCELERATION 500
+    #endif
+  #else
+    #if Y_BED_SIZE < 151
+      #define DEFAULT_ACCELERATION 2250
+    #elif Y_BED_SIZE < 201
+      #define DEFAULT_ACCELERATION 2000
+    #elif Y_BED_SIZE < 251
+      #define DEFAULT_ACCELERATION 1750
+    #elif Y_BED_SIZE < 301
+      #define DEFAULT_ACCELERATION 1500
+    #elif Y_BED_SIZE < 351
+      #define DEFAULT_ACCELERATION 1250
+    #elif Y_BED_SIZE < 401
+      #define DEFAULT_ACCELERATION 750
+    #else
+      #define DEFAULT_ACCELERATION 500
+    #endif
+  #endif
+#endif
+
+#ifndef DEFAULT_RETRACT_ACCELERATION
+  #define DEFAULT_RETRACT_ACCELERATION 1000
+#endif
+
+#ifndef DEFAULT_TRAVEL_ACCELERATION
+  #define DEFAULT_TRAVEL_ACCELERATION DEFAULT_ACCELERATION
+#endif
+
+/**
+ * Jerk  Settings
+ */
+
+#define CLASSIC_JERK
+
+#ifndef DEFAULT_XJERK
+  #if X_BED_SIZE < 200
+    #define DEFAULT_XJERK 10.0
+  #elif X_BED_SIZE < 300
+    #define DEFAULT_XJERK 8.0
+  #elif X_BED_SIZE < 400
+    #define DEFAULT_XJERK 6.0
+  #else
+    #define DEFAULT_XJERK 4.0
+  #endif
+#endif
+
+#ifndef DEFAULT_YJERK
+  #define DEFAULT_YJERK DEFAULT_XJERK
+#endif
+
+#ifndef DEFAULT_ZJERK
+  #define DEFAULT_ZJERK 0.3
+#endif
+
+#ifndef DEFAULT_EJERK
+  #define DEFAULT_EJERK 5.0
 #endif

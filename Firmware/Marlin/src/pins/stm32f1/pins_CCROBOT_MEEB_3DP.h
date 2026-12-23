@@ -41,11 +41,11 @@
 //
 // EEPROM
 //
-#if ANY(NO_EEPROM_SELECTED, FLASH_EEPROM_EMULATION)
+#if SHALL_USE_EEPROM(FLASH_EEPROM_EMULATION)
   #define FLASH_EEPROM_EMULATION
   #define EEPROM_PAGE_SIZE                0x800U  // 2K
   #define EEPROM_START_ADDRESS (0x8000000UL + (STM32_FLASH_SIZE) * 1024UL - (EEPROM_PAGE_SIZE) * 2UL)
-  #define MARLIN_EEPROM_SIZE              0x1000  // 4K
+  #define MARLIN_EEPROM_SIZE             0x1000U  // 4K
 #endif
 
 //
@@ -121,7 +121,7 @@
 #define FAN2_PIN                            PB9   // FAN  (fan1 on board) controller cool fan
 
 // One NeoPixel onboard and a connector for other NeoPixels
-#define NEOPIXEL_PIN                        PC7   // The NEOPIXEL LED driving pin
+#define BOARD_NEOPIXEL_PIN                  PC7   // The NEOPIXEL LED driving pin
 
 /**
  *       ------

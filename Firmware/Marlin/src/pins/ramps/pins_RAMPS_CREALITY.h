@@ -27,39 +27,11 @@
   #error "Creality RAMPS supports up to 2 hotends / E steppers."
 #endif
 
-#define BOARD_INFO_NAME "Creality3D RAMPS"
+#ifndef BOARD_INFO_NAME
+  #define BOARD_INFO_NAME "Creality3D RAMPS"
+#endif
 
 //#define CR2020_INDUSTRIAL_SERIES                // Use layout specific to CR2020
-
-//
-// Pins for Ender 5 Plus - Uses Physical XY MIN headers for XY MAX Homing
-//
-
-#if ENABLED(ENDER5_PLUS)
-  #define X_MIN_PIN                          -1
-  #define X_MAX_PIN                          3
-  #define Y_MIN_PIN                          -1
-  #define Y_MAX_PIN                          14
-#endif
-
-//
-// Pins for CR-20 - Uses a Creality "Mini-Panel" Type 12864 LCD
-//
-
-#if ENABLED(CR20)
-  #define BEEPER_PIN 37
-  #define LCD_BACKLIGHT_PIN -1
-          
-  #define DOGLCD_A0  27
-  #define DOGLCD_CS  25
-                  
-  #define BTN_EN1 31
-  #define BTN_EN2 33
-  #define BTN_ENC 35  
-          
-  #define SD_DETECT_PIN -1
-  #define KILL_PIN 64
-#endif
 
 //
 // 4-pin expansion header
@@ -127,6 +99,7 @@
 //
 // LCD / Controller
 //
+
 #ifndef BEEPER_PIN
   #define BEEPER_PIN                          37  // Always define beeper pin so Play Tone works with ExtUI
 #endif

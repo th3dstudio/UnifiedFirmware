@@ -25,14 +25,6 @@
  * Creality 4.2.x (STM32F103RE / STM32F103RC) board pin assignments
  */
 
-// Required on the V4 boards - Added by TH3D
-#ifndef FAN_SOFT_PWM
-  #define FAN_SOFT_PWM
-#endif
-#ifndef SOFT_PWM_SCALE
-  #define SOFT_PWM_SCALE 0
-#endif
-
 #include "env_validate.h"
 
 #if !E_ERROR && (HAS_MULTI_HOTEND || E_STEPPERS > 1)
@@ -48,6 +40,10 @@
 
 #define BOARD_NO_NATIVE_USB
 
+#ifndef BOARD_LCD_SERIAL_PORT
+  #define BOARD_LCD_SERIAL_PORT               3
+#endif
+
 //
 // Release PB4 (Y_ENABLE_PIN) from JTAG NRST role
 //
@@ -61,23 +57,26 @@
 #if NO_EEPROM_SELECTED
   #define IIC_BL24CXX_EEPROM                      // EEPROM on I2C-0
   //#define SDCARD_EEPROM_EMULATION
-  #undef NO_EEPROM_SELECTED
 #endif
 
 #if ENABLED(IIC_BL24CXX_EEPROM)
-  #define IIC_EEPROM_SDA                    PA11
-  #define IIC_EEPROM_SCL                    PA12
-  #define MARLIN_EEPROM_SIZE               0x800  // 2K (24C16)
+  #ifndef IIC_EEPROM_SDA
+    #define IIC_EEPROM_SDA                  PA11
+  #endif
+  #ifndef IIC_EEPROM_SCL
+    #define IIC_EEPROM_SCL                  PA12
+  #endif
+  #define MARLIN_EEPROM_SIZE              0x800U  // 2K (24C16)
 #elif ENABLED(SDCARD_EEPROM_EMULATION)
-  #define MARLIN_EEPROM_SIZE               0x800  // 2K
+  #define MARLIN_EEPROM_SIZE              0x800U  // 2K
 #endif
 
 //
 // Servos
 //
 #ifndef SERVO0_PIN
-  #ifndef HAS_PIN_27_BOARD
-    #define SERVO0_PIN                      PB0   // BLTouch IN - Fixed by TH3D
+  #if DISABLED(USE_PIN_27_BOARD)
+    #define SERVO0_PIN                      PB0   // BLTouch OUT
   #else
     #define SERVO0_PIN                      PC6
   #endif
@@ -97,20 +96,21 @@
 #endif
 
 #ifndef Z_MIN_PROBE_PIN
-  #define Z_MIN_PROBE_PIN                   PB1   // BLTouch OUT - Fixed by TH3D
+  #define Z_MIN_PROBE_PIN                   PB1   // BLTouch IN
+#endif
+
+//
+// Probe enable
+//
+#if ENABLED(PROBE_ENABLE_DISABLE) && !defined(PROBE_ENABLE_PIN)
+  #define PROBE_ENABLE_PIN            SERVO0_PIN
 #endif
 
 //
 // Filament Runout Sensor
 //
-#if ENABLED(EZOUT_ENABLE) && DISABLED(EZOUT_ENABLE_J1)
-  #define FIL_RUNOUT_PIN                    PC6
-#elif ENABLED(EZOUT_ENABLE_J1)
-  #define FIL_RUNOUT_PIN                    PA4
-#else
-  #ifndef FIL_RUNOUT_PIN
-    #define FIL_RUNOUT_PIN                  PA4   // "Pulled-high"
-  #endif
+#ifndef FIL_RUNOUT_PIN
+  #define FIL_RUNOUT_PIN                    PA4   // "Pulled-high"
 #endif
 
 //
@@ -174,9 +174,21 @@
 #define SD_DETECT_PIN                       PC7
 #define SDCARD_CONNECTION ONBOARD
 #define ONBOARD_SDIO
-#define NO_SD_HOST_DRIVE                          // This board's SD is only seen by the printer
+#define BOARD_NO_HOST_DRIVE                       // SD is only seen by the printer
 
-#if ANY(RET6_12864_LCD, HAS_DWIN_E3V2, IS_DWIN_MARLINUI, MKS_MINI_12864) //Added by TH3D
+/**    Debug port
+ *       -----
+ *       | 1 | VCC
+ *       | 2 | PA13
+ *       | 3 | PA14
+ *       | 4 | GND
+ *       -----
+ */
+
+#define DEBUG_02_PIN                        PA13
+#define DEBUG_03_PIN                        PA14
+
+#if ANY(RET6_12864_LCD, HAS_DWIN_E3V2, IS_DWIN_MARLINUI)
 
   /**
    *    RET6 12864 LCD
@@ -188,24 +200,29 @@
    *   GND | 9 10 | 5V
    *        ------
    */
-  #if ANY(ENDER3_S1_12864_LCD, ENDER7) //Added by TH3D
-    #define EXP3_01_PIN                       PC6
-    #define EXP3_02_PIN                       PB2
-    #define EXP3_03_PIN                       PA2
-    #define EXP3_04_PIN                       PB11
-    #define EXP3_05_PIN                       PB14
-    #define EXP3_06_PIN                       PB13
-    #define EXP3_07_PIN                       PB12
-    #define EXP3_08_PIN                       PB15
-  #else
-    #define EXP3_01_PIN                       PC6
-    #define EXP3_02_PIN                       PB2
-    #define EXP3_03_PIN                       PB10
-    #define EXP3_04_PIN                       PB11
-    #define EXP3_05_PIN                       PB14
-    #define EXP3_06_PIN                       PB13
-    #define EXP3_07_PIN                       PB12
-    #define EXP3_08_PIN                       PB15
+  #ifndef EXP3_01_PIN
+    #define EXP3_01_PIN                     PC6
+  #endif
+  #ifndef EXP3_02_PIN
+    #define EXP3_02_PIN                     PB2
+  #endif
+  #ifndef EXP3_03_PIN
+    #define EXP3_03_PIN                     PB10
+  #endif
+  #ifndef EXP3_04_PIN
+    #define EXP3_04_PIN                     PB11
+  #endif
+  #ifndef EXP3_05_PIN
+    #define EXP3_05_PIN                     PB14
+  #endif
+  #ifndef EXP3_06_PIN
+    #define EXP3_06_PIN                     PB13
+  #endif
+  #ifndef EXP3_07_PIN
+    #define EXP3_07_PIN                     PB12
+  #endif
+  #ifndef EXP3_08_PIN
+    #define EXP3_08_PIN                     PB15
   #endif
 
 #elif ANY(VET6_12864_LCD, DWIN_VET6_CREALITY_LCD)
@@ -242,36 +259,10 @@
   #define BTN_ENC                    EXP3_02_PIN
   #define BTN_EN1                    EXP3_03_PIN
   #define BTN_EN2                    EXP3_05_PIN
-  
-  #if ENABLED(EZOUT_ENABLE) && DISABLED(EZOUT_ENABLE_J1) //Added by TH3D
-    #define BEEPER_PIN                      -1
-  #else
-    #ifndef HAS_PIN_27_BOARD
-      #define BEEPER_PIN             EXP3_01_PIN
-    #endif
-  #endif
 
-#elif ENABLED(MKS_MINI_12864) //added by TH3D
-  /**          ------
-   *      SCK | 1  2 | ENC
-   *      EN1 | 3  4 | --
-   *      EN2 | 5  6   A0
-   *      CS  | 7  8 | MOSI
-   *      GND | 9 10 | 5V
-   *           ------
-   */
-  #define DOGLCD_CS                  EXP3_07_PIN
-  #define DOGLCD_A0                  EXP3_06_PIN
-  #define DOGLCD_SCK                 EXP3_01_PIN
-  #define DOGLCD_MOSI                EXP3_08_PIN
-  #define BTN_EN1                    EXP3_05_PIN
-  #define BTN_EN2                    EXP3_03_PIN
-  #define BTN_ENC                    EXP3_02_PIN
-  #define LCD_CONTRAST_INIT                  160
-  #define LCD_CONTRAST_MIN                   120
-  #define LCD_CONTRAST_MAX                   180
-  #define FORCE_SOFT_SPI
-  #define LCD_BACKLIGHT_PIN                 -1
+  #if DISABLED(USE_PIN_27_BOARD)
+    #define BEEPER_PIN               EXP3_01_PIN
+  #endif
 
 #elif ANY(HAS_DWIN_E3V2, IS_DWIN_MARLINUI, DWIN_VET6_CREALITY_LCD)
 
@@ -285,9 +276,7 @@
 
 #elif ENABLED(FYSETC_MINI_12864_2_1)
 
-  #ifndef NO_CONTROLLER_CUSTOM_WIRING_WARNING
-    #error "CAUTION! FYSETC_MINI_12864_2_1 and clones require wiring modifications. See 'pins_CREALITY_V4.h' for details. Define NO_CONTROLLER_CUSTOM_WIRING_WARNING to suppress this warning."
-  #endif
+  CONTROLLER_WARNING("CREALITY_V4", "FYSETC_MINI_12864_2_1 and clones")
 
   #if SD_CONNECTION_IS(LCD)
     #error "The LCD SD Card is not connected with this configuration."
@@ -340,13 +329,26 @@
 // Changing these will not change the pin they are on.
 
 // Hardware UART pins
-#define UART1_TX_PIN                        PA9   // default uses CH340 RX
-#define UART1_RX_PIN                        PA10  // default uses CH340 TX
-#define UART2_TX_PIN                        PA2   // default uses HEATER_BED_PIN
-#define UART2_RX_PIN                        PA3   // not connected
-#define UART3_TX_PIN                        PB10  // default uses LCD connector
-#define UART3_RX_PIN                        PB11  // default uses LCD connector
-#define UART4_TX_PIN                        PC10  // default uses sdcard SDIO_D2
-#define UART4_RX_PIN                        PC11  // default uses sdcard SDIO_D3
-#define UART5_TX_PIN                        PC12  // default uses sdcard SDIO_CK
-#define UART5_RX_PIN                        PD2   // default uses sdcard SDIO_CMD
+#ifdef ARDUINO_ARCH_MFL                           // GD32 MFL UARTs start from 0
+  #define UART0_TX_PIN                      PA9   // default uses CH340 RX
+  #define UART0_RX_PIN                      PA10  // default uses CH340 TX
+  #define UART1_TX_PIN                      PA2   // default uses HEATER_BED_PIN
+  #define UART1_RX_PIN                      PA3   // not connected
+  #define UART2_TX_PIN                      PB10  // default uses LCD connector
+  #define UART2_RX_PIN                      PB11  // default uses LCD connector
+  #define UART3_TX_PIN                      PC10  // default uses sdcard SDIO_D2
+  #define UART3_RX_PIN                      PC11  // default uses sdcard SDIO_D3
+  #define UART4_TX_PIN                      PC12  // default uses sdcard SDIO_CK
+  #define UART4_RX_PIN                      PD2   // default uses sdcard SDIO_CMD
+#else
+  #define UART1_TX_PIN                      PA9   // default uses CH340 RX
+  #define UART1_RX_PIN                      PA10  // default uses CH340 TX
+  #define UART2_TX_PIN                      PA2   // default uses HEATER_BED_PIN
+  #define UART2_RX_PIN                      PA3   // not connected
+  #define UART3_TX_PIN                      PB10  // default uses LCD connector
+  #define UART3_RX_PIN                      PB11  // default uses LCD connector
+  #define UART4_TX_PIN                      PC10  // default uses sdcard SDIO_D2
+  #define UART4_RX_PIN                      PC11  // default uses sdcard SDIO_D3
+  #define UART5_TX_PIN                      PC12  // default uses sdcard SDIO_CK
+  #define UART5_RX_PIN                      PD2   // default uses sdcard SDIO_CMD
+#endif

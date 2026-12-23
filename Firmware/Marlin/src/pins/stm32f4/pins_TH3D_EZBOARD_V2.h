@@ -29,28 +29,29 @@
 #endif
 
 #define BOARD_INFO_NAME   "TH3D EZBoard V2"
-#define BOARD_WEBSITE_URL "TH3DStudio.com"
+#define BOARD_WEBSITE_URL "th3dstudio.com"
+
+//#define V3_EZABL_ON_SERVO                       // As in TH3D Firmware Config
 
 #define DISABLE_JTAGSWD                           // Disabling J-tag and Debug via SWD
 
 // Onboard I2C EEPROM
-#if NO_EEPROM_SELECTED
+#if SHALL_USE_EEPROM(I2C_EEPROM)
   #define I2C_EEPROM
-  #define MARLIN_EEPROM_SIZE              0x1000  // 4K
+  #define MARLIN_EEPROM_SIZE             0x1000U  // 4K
   #define I2C_SCL_PIN                       PB6
   #define I2C_SDA_PIN                       PB7
-  #undef NO_EEPROM_SELECTED
 #endif
 
 //
 // NeoPixel
 //
-#define NEOPIXEL_PIN                        PA8
+#define BOARD_NEOPIXEL_PIN                  PA8
 
 //
 // Servos
 //
-#if ANY(V3_EZABL_ON_SERVO, EZBOARD_PT100, ZSENSE8)
+#if ENABLED(V3_EZABL_ON_SERVO)
   #define SERVO0_PIN                        -1
 #else
   #define SERVO0_PIN                        PA2
@@ -61,13 +62,13 @@
 //
 #if ANY(SENSORLESS_HOMING, SENSORLESS_PROBING)
   // Sensorless homing pins
-  #if ENABLED(X_AXIS_SENSORLESS_HOMING)
+  #if AXIS_HAS_STALLGUARD(X) && defined(X_STALL_SENSITIVITY)
     #define X_STOP_PIN                      PB4
   #else
     #define X_STOP_PIN                      PC1
   #endif
 
-  #if ENABLED(Y_AXIS_SENSORLESS_HOMING)
+  #if AXIS_HAS_STALLGUARD(Y) && defined(Y_STALL_SENSITIVITY)
     #define Y_STOP_PIN                      PB9
   #else
     #define Y_STOP_PIN                      PC2
@@ -82,7 +83,7 @@
   #define Y_STOP_PIN                        PC2
 #endif
 
-#if ANY(V3_EZABL_ON_SERVO, ZSENSE8)
+#if ENABLED(V3_EZABL_ON_SERVO)
   #define Z_STOP_PIN                        PA2
 #else
   #define Z_STOP_PIN                        PC3
@@ -98,23 +99,13 @@
 //
 // Steppers
 //
-#if ENABLED(ENDER6)
-  #define X_STEP_PIN                          PB8
-  #define X_DIR_PIN                           PC13
-  #define X_ENABLE_PIN                        PC12
-  
-  #define Y_STEP_PIN                          PB3
-  #define Y_DIR_PIN                           PD2
-  #define Y_ENABLE_PIN                        PB5
-#else
-  #define X_STEP_PIN                          PB3
-  #define X_DIR_PIN                           PD2
-  #define X_ENABLE_PIN                        PB5
+#define X_STEP_PIN                          PB3
+#define X_DIR_PIN                           PD2
+#define X_ENABLE_PIN                        PB5
 
-  #define Y_STEP_PIN                          PB8
-  #define Y_DIR_PIN                           PC13
-  #define Y_ENABLE_PIN                        PC12
-#endif
+#define Y_STEP_PIN                          PB8
+#define Y_DIR_PIN                           PC13
+#define Y_ENABLE_PIN                        PC12
 
 #define Z_STEP_PIN                          PA3
 #define Z_DIR_PIN                           PB1
@@ -142,17 +133,21 @@
 
   // Default TMC slave addresses
   #ifndef X_SLAVE_ADDRESS
-    #define X_SLAVE_ADDRESS  0
+    #define X_SLAVE_ADDRESS                    0
   #endif
   #ifndef Y_SLAVE_ADDRESS
-    #define Y_SLAVE_ADDRESS  1
+    #define Y_SLAVE_ADDRESS                    1
   #endif
   #ifndef Z_SLAVE_ADDRESS
-    #define Z_SLAVE_ADDRESS  2
+    #define Z_SLAVE_ADDRESS                    2
   #endif
   #ifndef E0_SLAVE_ADDRESS
-    #define E0_SLAVE_ADDRESS 3
+    #define E0_SLAVE_ADDRESS                   3
   #endif
+  static_assert(X_SLAVE_ADDRESS == 0, "X_SLAVE_ADDRESS must be 0 for BOARD_TH3D_EZBOARD_V2.");
+  static_assert(Y_SLAVE_ADDRESS == 1, "Y_SLAVE_ADDRESS must be 1 for BOARD_TH3D_EZBOARD_V2.");
+  static_assert(Z_SLAVE_ADDRESS == 2, "Z_SLAVE_ADDRESS must be 2 for BOARD_TH3D_EZBOARD_V2.");
+  static_assert(E0_SLAVE_ADDRESS == 3, "E0_SLAVE_ADDRESS must be 3 for BOARD_TH3D_EZBOARD_V2.");
 
   // Reduce baud rate to improve software serial reliability
   #ifndef TMC_BAUD_RATE
@@ -165,11 +160,7 @@
 // Temp Sensors
 //  3.3V max when defined as an Analog Input!
 //
-#if ENABLED(EZBOARD_PT100)
-  #define TEMP_0_PIN                        PA2   // Analog Input PA2 - Shared with SERVO
-#else
-  #define TEMP_0_PIN                        PA1   // Analog Input PA1
-#endif
+#define TEMP_0_PIN                          PA1   // Analog Input PA1
 #define TEMP_BED_PIN                        PA0   // Analog Input PA0
 
 //
@@ -198,13 +189,13 @@
 
 //#define SOFTWARE_SPI
 #define CUSTOM_SPI_PINS
-#define SDSS                                PA4
+#define ONBOARD_SD_CS_PIN                   PA4
+//#define SD_DETECT_PIN                     -1
+
+#define SD_SS_PIN              ONBOARD_SD_CS_PIN
 #define SD_SCK_PIN                          PA5
 #define SD_MISO_PIN                         PA6
 #define SD_MOSI_PIN                         PA7
-#define SD_SS_PIN                           SDSS
-//#define SD_DETECT_PIN                     -1
-//#define ONBOARD_SD_CS_PIN                 SDSS
 
 //
 // LCD / Controller
@@ -282,7 +273,7 @@
 #endif
 
 #if ANY(CR10_STOCKDISPLAY, MKS_MINI_12864)
-  #define BTN_EN1                    EXP1_05_PIN
-  #define BTN_EN2                    EXP1_03_PIN
+  #define BTN_EN1                    EXP1_03_PIN
+  #define BTN_EN2                    EXP1_05_PIN
   #define BTN_ENC                    EXP1_02_PIN
 #endif

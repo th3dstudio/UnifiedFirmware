@@ -69,9 +69,6 @@
 
 #include "env_validate.h"
 
-#if !E_ERROR && (HAS_MULTI_HOTEND || E_STEPPERS > 1)
-  #error "Sovol V1.3.1 only supports 1 hotend / E stepper."
-#endif
 
 #define BOARD_NO_NATIVE_USB
 
@@ -103,7 +100,7 @@
 // Servos
 //
 #ifndef SERVO0_PIN
-  #ifndef HAS_PIN_27_BOARD
+  #ifndef USE_PIN_27_BOARD
     #define SERVO0_PIN                      PB0   // BLTouch IN - Fixed by TH3D
   #else
     #define SERVO0_PIN                      PC6
